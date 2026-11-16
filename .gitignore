@@ -1,0 +1,14 @@
+.DS_Store
+# Bundler / Ruby
+.bundle/
+vendor/bundle/
+Gemfile.lock
+
+# Test & Diagnostic artifacts
+.yardoc/
+_yardoc/
+coverage/
+
+# Local Environment & Secrets
+.env
+.env.local
