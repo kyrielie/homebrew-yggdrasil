@@ -10,4 +10,27 @@ cask "ambrosia" do
   depends_on macos: :sequoia
 
   app "Ambrosia.app"
+
+  postflight do
+    # Ad-hoc signed builds are quarantined by Homebrew, which blocks pkd/chronod
+    # from registering AmbrosiaWidgets.appex in the macOS Widget Gallery.
+    system_command "/usr/bin/xattr",
+                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Ambrosia.app"],
+                   sudo: false,
+                   must_succeed: false,
+                   print_stderr: false
+
+    system_command "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister",
+                   args: ["-f", "#{appdir}/Ambrosia.app"],
+                   sudo: false,
+                   must_succeed: false
+
+    widget_appex = "#{appdir}/Ambrosia.app/Contents/PlugIns/AmbrosiaWidgets.appex"
+    if File.exist?(widget_appex)
+      system_command "/usr/bin/pluginkit",
+                     args: ["-a", widget_appex],
+                     sudo: false,
+                     must_succeed: false
+    end
+  end
 end
