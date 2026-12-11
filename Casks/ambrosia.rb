@@ -1,6 +1,6 @@
 cask "ambrosia" do
-  version "0.2.3"
-  sha256 "6afc4e782b5d2cdfd766e16e5e27380ca258a36652221e73252a50be5e803292"
+  version "0.2.4"
+  sha256 "c9ef5f777e8965a908fbbc9d65df233b28bb778b361524c7c6d5adfc62ad2760"
 
   url "https://github.com/kyrielie/ambrosia/releases/download/v#{version}/Ambrosia.dmg"
   name "Ambrosia"
